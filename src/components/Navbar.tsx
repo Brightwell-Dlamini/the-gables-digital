@@ -17,7 +17,6 @@ import {
 import { motion, AnimatePresence, LayoutGroup } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { ThemeToggles } from "@/components/ThemeToggles";
 import { useFavourites } from "@/store/favourites";
 
 const easeOut = [0.16, 1, 0.3, 1] as const;
@@ -37,7 +36,7 @@ const destinations: Destination[] = [
     label: "Directory",
     short: "Directory",
     hint: "96+ brands & services",
-    img: "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600&q=70",
+    img: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600&q=70",
     icon: Store,
   },
   {
@@ -45,7 +44,7 @@ const destinations: Destination[] = [
     label: "Events & Lifestyle",
     short: "Events",
     hint: "Cinema · community · moments",
-    img: "https://images.unsplash.com/photo-1489599849927-2ee91cede3b2?w=600&q=70",
+    img: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=600&q=70",
     icon: Film,
   },
   {
@@ -53,7 +52,7 @@ const destinations: Destination[] = [
     label: "Lease a Space",
     short: "Lease",
     hint: "Join the brands people return for",
-    img: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=70",
+    img: "https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=600&q=70",
     icon: KeyRound,
   },
   {
@@ -61,7 +60,7 @@ const destinations: Destination[] = [
     label: "Visit",
     short: "Visit",
     hint: "Hours · parking · directions",
-    img: "https://images.unsplash.com/photo-1555529902-5261145633bf?w=600&q=70",
+    img: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=600&q=70",
     icon: Compass,
   },
   {
@@ -69,7 +68,7 @@ const destinations: Destination[] = [
     label: "About",
     short: "About",
     hint: "The story of the valley centre",
-    img: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600&q=70",
+    img: "https://images.unsplash.com/photo-1519567241048-63e8993bfbf4?w=600&q=70",
     icon: Info,
   },
   {
@@ -77,7 +76,7 @@ const destinations: Destination[] = [
     label: "Contact",
     short: "Contact",
     hint: "Talk to the team",
-    img: "https://images.unsplash.com/photo-1423666639041-f56000c27a9a?w=600&q=70",
+    img: "https://images.unsplash.com/photo-1596524430615-b46475ddff6e?w=600&q=70",
     icon: MessageCircle,
   },
 ];
@@ -103,7 +102,6 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Lock body scroll when mobile board is open
   useEffect(() => {
     if (!mobileOpen) return;
     const prev = document.body.style.overflow;
@@ -114,7 +112,6 @@ export function Navbar() {
     };
   }, [mobileOpen]);
 
-  // Close on Escape
   useEffect(() => {
     if (!mobileOpen) return;
     const onKey = (e: KeyboardEvent) => {
@@ -133,7 +130,6 @@ export function Navbar() {
         )}
       >
         <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
-          {/* Floating glass pill */}
           <div
             className={cn(
               "relative flex items-center justify-between gap-3 rounded-full px-3 sm:px-4 transition-all duration-500",
@@ -142,7 +138,6 @@ export function Navbar() {
                 : "border border-transparent bg-transparent py-1.5"
             )}
           >
-            {/* Logo */}
             <Link
               href="/"
               className="group relative z-10 flex shrink-0 items-center gap-2.5"
@@ -174,7 +169,6 @@ export function Navbar() {
               </div>
             </Link>
 
-            {/* Desktop destinations + magnetic pin */}
             <LayoutGroup>
               <nav
                 className="relative hidden items-center gap-0.5 md:flex"
@@ -192,8 +186,8 @@ export function Navbar() {
                       className={cn(
                         "relative z-10 px-3.5 py-2 text-[13px] font-medium tracking-wide transition-colors duration-200",
                         isActive || hovered === d.href
-                          ? "text-forest"
-                          : "text-ink/65 hover:text-forest"
+                          ? "text-forest font-semibold"
+                          : "text-forest/85 hover:text-forest"
                       )}
                     >
                       <span
@@ -221,10 +215,7 @@ export function Navbar() {
               </nav>
             </LayoutGroup>
 
-            {/* Actions */}
             <div className="relative z-10 flex items-center gap-1.5 sm:gap-2">
-              <ThemeToggles />
-
               <Link
                 href="/directory?favs=1"
                 className="relative hidden rounded-full p-2 text-forest/70 transition-colors hover:bg-forest/5 hover:text-forest sm:inline-flex"
@@ -247,7 +238,6 @@ export function Navbar() {
                 <Link href="/leasing">Enquire to Lease</Link>
               </Button>
 
-              {/* Mobile menu trigger — animated marks */}
               <button
                 type="button"
                 className="relative inline-flex h-10 w-10 items-center justify-center rounded-full text-forest transition-colors hover:bg-forest/5 md:hidden"
@@ -287,7 +277,6 @@ export function Navbar() {
         </div>
       </header>
 
-      {/* ── MOBILE DESTINATION BOARD ───────────────────────────────────── */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
@@ -301,25 +290,16 @@ export function Navbar() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
           >
-            {/* Backdrop */}
             <div className="absolute inset-0 overflow-hidden bg-forest">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="https://images.unsplash.com/photo-1555529902-5261145633bf?w=1200&q=60"
+                src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=1200&q=60"
                 alt=""
                 className="h-full w-full object-cover opacity-25"
               />
               <div className="absolute inset-0 bg-gradient-to-b from-forest/95 via-forest/90 to-forest" />
-              <div
-                className="pointer-events-none absolute inset-0 opacity-[0.07]"
-                style={{
-                  backgroundImage:
-                    "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")",
-                }}
-              />
             </div>
 
-            {/* Top bar */}
             <div className="relative z-10 flex items-center justify-between px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-2">
               <div className="flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-sand backdrop-blur-md">
                 <span className="relative flex h-1.5 w-1.5">
@@ -335,31 +315,20 @@ export function Navbar() {
                 className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur-md transition hover:bg-white/20"
                 aria-label="Close destinations"
               >
-                <motion.span
-                  initial={{ rotate: -90, opacity: 0 }}
-                  animate={{ rotate: 0, opacity: 1 }}
-                  transition={{ delay: 0.15, duration: 0.35 }}
-                  className="relative block h-4 w-4"
-                >
+                <span className="relative block h-4 w-4">
                   <span className="absolute left-0 top-1/2 h-[1.5px] w-full -translate-y-1/2 rotate-45 rounded-full bg-white" />
                   <span className="absolute left-0 top-1/2 h-[1.5px] w-full -translate-y-1/2 -rotate-45 rounded-full bg-white" />
-                </motion.span>
+                </span>
               </button>
             </div>
 
-            {/* Destination list */}
             <nav
               className="relative z-10 flex-1 overflow-y-auto px-4 py-4"
               aria-label="Destinations"
             >
-              <motion.p
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.08, duration: 0.4 }}
-                className="mb-5 text-[11px] font-semibold uppercase tracking-[0.22em] text-sand/50"
-              >
+              <p className="mb-5 text-[11px] font-semibold uppercase tracking-[0.22em] text-sand/50">
                 Where to next
-              </motion.p>
+              </p>
 
               <ul className="space-y-1.5">
                 {destinations.map((d, i) => {
@@ -370,7 +339,6 @@ export function Navbar() {
                       key={d.href}
                       initial={{ opacity: 0, x: -28, y: 8 }}
                       animate={{ opacity: 1, x: 0, y: 0 }}
-                      exit={{ opacity: 0, x: -12 }}
                       transition={{
                         delay: 0.12 + i * 0.055,
                         duration: 0.5,
@@ -420,13 +388,7 @@ export function Navbar() {
               </ul>
             </nav>
 
-            {/* Sticky bottom bar */}
-            <motion.div
-              initial={{ y: 40, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ delay: 0.35, duration: 0.45, ease: easeOut }}
-              className="relative z-10 border-t border-white/10 bg-forest/80 px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur-xl"
-            >
+            <div className="relative z-10 border-t border-white/10 bg-forest/80 px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur-xl">
               <div className="flex items-center gap-3">
                 <Link
                   href="/directory?favs=1"
@@ -460,7 +422,7 @@ export function Navbar() {
                   <MapPin className="h-5 w-5" />
                 </a>
               </div>
-            </motion.div>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
