@@ -10,10 +10,10 @@ const easeOut = [0.16, 1, 0.3, 1] as const;
 const spring = { type: "spring" as const, stiffness: 140, damping: 16 };
 
 const promoImages = [
-  "https://images.unsplash.com/photo-1607083206869-4c79715e227f?w=800&q=80",
-  "https://images.unsplash.com/photo-1555529902-5261145633bf?w=800&q=80",
+  "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=800&q=80",
   "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=800&q=80",
-  "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800&q=80",
+  "https://images.unsplash.com/photo-1445205170230-053b83016050?w=800&q=80",
+  "https://images.unsplash.com/photo-1559339352-11d035aa65de?w=800&q=80",
 ];
 
 export function PromotionsStrip() {
