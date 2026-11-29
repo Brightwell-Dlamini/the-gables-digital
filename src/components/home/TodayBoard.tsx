@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { Film, Calendar, Car, ArrowRight, Clock } from "lucide-react";
+import { Film, Car, ArrowRight, Clock, Users } from "lucide-react";
 import { showtimes, communityEvents } from "@/data/events";
 import { Button } from "@/components/ui/button";
 
@@ -45,11 +45,11 @@ export function TodayBoard() {
     return () => clearInterval(id);
   }, []);
 
-  const nextFilm = showtimes[0];
-  const nextEvent = communityEvents[0];
+  const films = showtimes.slice(0, 3);
+  const events = communityEvents.slice(0, 3);
 
   return (
-    <section className="relative py-16 sm:py-20 bg-forest text-white overflow-hidden">
+    <section className="relative py-20 sm:py-28 bg-forest text-white overflow-hidden">
       <div
         aria-hidden
         className="pointer-events-none absolute -right-24 top-0 h-72 w-72 rounded-full bg-terracotta/30 blur-3xl"
@@ -60,7 +60,7 @@ export function TodayBoard() {
       />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10">
+        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-12">
           <div>
             <motion.p
               initial={{ opacity: 0, y: 10 }}
@@ -75,7 +75,7 @@ export function TodayBoard() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.06, duration: 0.65, ease: easeOut }}
-              className="mt-2 font-serif text-4xl sm:text-5xl md:text-6xl font-medium tracking-tight leading-[1.05]"
+              className="mt-2 font-serif text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight leading-[1.08]"
             >
               Today at The Gables
             </motion.h2>
@@ -84,9 +84,10 @@ export function TodayBoard() {
               whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
               transition={{ delay: 0.12 }}
-              className="mt-2 text-white/65 text-sm"
+              className="mt-2 text-white/65 text-sm max-w-md"
             >
-              Real-time pulse of the centre — hours, film, community.
+              Hours, cinema and community — everything happening at the centre
+              right now.
             </motion.p>
           </div>
           <motion.div
@@ -112,13 +113,12 @@ export function TodayBoard() {
           </motion.div>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-4 sm:grid-cols-2 mb-6">
           <motion.div
-            initial={{ opacity: 0, y: 28 }}
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.05, ...spring }}
-            whileHover={{ y: -4, transition: { duration: 0.2 } }}
             className="rounded-2xl border border-white/12 bg-white/[0.07] p-5 backdrop-blur-sm"
           >
             <div className="flex items-center gap-2 text-terracotta">
@@ -127,78 +127,19 @@ export function TodayBoard() {
                 Hours
               </span>
             </div>
-            <p className="mt-4 font-serif text-2xl sm:text-3xl leading-snug">
+            <p className="mt-3 font-serif text-2xl leading-snug">
               {isOpen ? "Come through" : "See you tomorrow"}
             </p>
-            <p className="mt-2 text-sm text-white/60">
+            <p className="mt-1.5 text-sm text-white/60">
               Mon–Fri 09–17 · Sat 09–14 · Sun 09–13
             </p>
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 28 }}
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ delay: 0.12, ...spring }}
-            whileHover={{ y: -4, transition: { duration: 0.2 } }}
-            className="rounded-2xl border border-white/12 bg-white/[0.07] p-5 backdrop-blur-sm"
-          >
-            <div className="flex items-center gap-2 text-terracotta">
-              <Film className="h-4 w-4" />
-              <span className="text-[11px] font-semibold uppercase tracking-wider">
-                Movie Zone
-              </span>
-            </div>
-            <p className="mt-4 font-serif text-2xl sm:text-3xl leading-snug">
-              {nextFilm?.title}
-            </p>
-            <p className="mt-2 text-sm text-white/60">
-              {nextFilm?.times?.slice(0, 3).join(" · ")}
-              {nextFilm?.rating ? ` · ${nextFilm.rating}` : ""}
-            </p>
-            <Link
-              href="/events"
-              className="mt-4 inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-terracotta hover:text-sand transition-colors"
-            >
-              Full lineup <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 28 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.19, ...spring }}
-            whileHover={{ y: -4, transition: { duration: 0.2 } }}
-            className="rounded-2xl border border-white/12 bg-white/[0.07] p-5 backdrop-blur-sm"
-          >
-            <div className="flex items-center gap-2 text-terracotta">
-              <Calendar className="h-4 w-4" />
-              <span className="text-[11px] font-semibold uppercase tracking-wider">
-                Community
-              </span>
-            </div>
-            <p className="mt-4 font-serif text-2xl sm:text-3xl leading-snug">
-              {nextEvent?.title}
-            </p>
-            <p className="mt-2 text-sm text-white/60">
-              {nextEvent?.date}
-              {nextEvent?.tag ? ` · ${nextEvent.tag}` : ""}
-            </p>
-            <Link
-              href="/events"
-              className="mt-4 inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-terracotta hover:text-sand transition-colors"
-            >
-              What&apos;s on <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 28 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.26, ...spring }}
-            whileHover={{ y: -4, transition: { duration: 0.2 } }}
+            transition={{ delay: 0.1, ...spring }}
             className="rounded-2xl border border-terracotta/40 bg-terracotta/20 p-5 backdrop-blur-sm"
           >
             <div className="flex items-center gap-2 text-sand">
@@ -207,10 +148,10 @@ export function TodayBoard() {
                 Getting here
               </span>
             </div>
-            <p className="mt-4 font-serif text-2xl sm:text-3xl leading-snug">
+            <p className="mt-3 font-serif text-2xl leading-snug">
               Free secure parking
             </p>
-            <p className="mt-2 text-sm text-white/70">
+            <p className="mt-1.5 text-sm text-white/70">
               MR103 · Shebas Rocks · 24hr security
             </p>
             <Button
@@ -222,6 +163,85 @@ export function TodayBoard() {
                 Directions <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </Button>
+          </motion.div>
+        </div>
+
+        <div className="grid gap-4 lg:grid-cols-2">
+          <motion.div
+            initial={{ opacity: 0, y: 28 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.12, ...spring }}
+            className="rounded-2xl border border-white/12 bg-white/[0.07] p-5 sm:p-6 backdrop-blur-sm"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2 text-terracotta">
+                <Film className="h-4 w-4" />
+                <span className="text-[11px] font-semibold uppercase tracking-wider">
+                  Movie Zone
+                </span>
+              </div>
+              <Link
+                href="/events"
+                className="text-xs font-semibold uppercase tracking-wider text-terracotta hover:text-sand transition-colors inline-flex items-center gap-1"
+              >
+                Full lineup <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+            <ul className="mt-5 space-y-4">
+              {films.map((f) => (
+                <li
+                  key={f.title}
+                  className="border-b border-white/10 pb-3 last:border-0 last:pb-0"
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <p className="font-serif text-lg leading-snug">{f.title}</p>
+                    <span className="shrink-0 rounded bg-terracotta/90 px-2 py-0.5 text-[10px] font-bold">
+                      {f.rating}
+                    </span>
+                  </div>
+                  <p className="mt-1 text-sm text-white/55">
+                    {f.times?.join(" · ")}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 28 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.18, ...spring }}
+            className="rounded-2xl border border-white/12 bg-white/[0.07] p-5 sm:p-6 backdrop-blur-sm"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2 text-terracotta">
+                <Users className="h-4 w-4" />
+                <span className="text-[11px] font-semibold uppercase tracking-wider">
+                  Community
+                </span>
+              </div>
+              <Link
+                href="/events"
+                className="text-xs font-semibold uppercase tracking-wider text-terracotta hover:text-sand transition-colors inline-flex items-center gap-1"
+              >
+                What's on <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+            <ul className="mt-5 space-y-4">
+              {events.map((e) => (
+                <li
+                  key={e.id}
+                  className="border-b border-white/10 pb-3 last:border-0 last:pb-0"
+                >
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-terracotta/90">
+                    {e.date}
+                  </p>
+                  <p className="mt-1 font-serif text-lg leading-snug">{e.title}</p>
+                </li>
+              ))}
+            </ul>
           </motion.div>
         </div>
       </div>
