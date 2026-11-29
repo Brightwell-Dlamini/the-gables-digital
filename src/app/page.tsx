@@ -20,7 +20,7 @@ export default function HomePage() {
   const posterSrc =
     heroVideo?.poster_url ||
     heroPoster?.url ||
-    'https://images.unsplash.com/photo-1555529902-5261145633bf?w=1600&q=80';
+    'https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?w=1600&q=80';
 
   return (
     <>
@@ -94,7 +94,7 @@ export default function HomePage() {
             Open today · Ezulwini
           </motion.div>
 
-          <h1 className="mt-6 max-w-4xl font-serif text-[2.75rem] leading-[1.05] sm:text-6xl md:text-7xl lg:text-8xl font-medium tracking-tight text-white">
+          <h1 className="mt-6 max-w-4xl font-serif text-[2.35rem] leading-[1.08] sm:text-5xl md:text-5xl lg:text-6xl font-medium tracking-tight text-white">
             <span className="block overflow-hidden">
               {words.map((w, i) => (
                 <motion.span
